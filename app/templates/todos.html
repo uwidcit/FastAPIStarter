@@ -1,0 +1,62 @@
+{% extends "authenticated-base.html" %}
+
+{% block title %}My Todos{% endblock %}
+
+{% block subpage_content %}
+<div class="container-fluid">
+    <h2>My Todo List</h2>
+    
+    <div class="card mb-4">
+        <div class="card-body">
+            <form method="POST" action="/todos/create">
+                <div class="input-group">
+                    <input type="text" name="text" class="form-control" placeholder="Enter a new todo..." required>
+                    <button type="submit" class="btn btn-primary">Add Todo</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <div class="row">
+        <div class="col">
+            <table class="table table-hover">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Task</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for todo in todos %}
+                    <tr>
+                        <td class="{% if todo.done %}text-decoration-line-through text-muted{% endif %}">
+                            {{ todo.text }}
+                        </td>
+                        <td>
+                            <form method="POST" action="/todos/{{ todo.id }}/toggle" style="display: inline;">
+                                {% if todo.done %}
+                                    <button type="submit" class="btn btn-sm btn-success">Completed</button>
+                                {% else %}
+                                    <button type="submit" class="btn btn-sm btn-warning">Pending</button>
+                                {% endif %}
+                            </form>
+                        </td>
+                        <td>
+                            <form method="POST" action="/todos/{{ todo.id }}/delete" style="display: inline;" 
+                                  onsubmit="return confirm('Delete this todo?')">
+                                <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="3" class="text-center text-muted">No todos yet. Add one above!</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,15 +1,14 @@
 from pwdlib import PasswordHash
-from app.models.user import User
-from app.database import get_session
+from .models.user import User
+from .database import get_session, SessionDep
 from sqlmodel import select
 from datetime import timedelta, datetime, timezone
-from app.database import SessionDep
 from fastapi.security import OAuth2PasswordBearer
 from typing import Annotated
 from fastapi import Depends, HTTPException, status, Request
 import jwt
 from jwt.exceptions import InvalidTokenError
-from app.settings import get_settings
+from .settings import get_settings
 
 
 ALGORITHM = "HS256"
